@@ -1,0 +1,18 @@
+<section>
+  <h3>{{ vehicle().name }}</h3>
+  <p>Charge : {{ currentLoad() }} / {{ vehicle().maxPayloadKg }} kg</p>
+
+  @for (parcel of parcels(); track parcel.id) {
+    <p>
+      {{ parcel.id }} — {{ parcel.recipient }} — {{ parcel.weightKg }} kg
+      <button
+        (click)="remove(parcel.id)"
+        [attr.aria-label]="'Retirer le colis ' + parcel.id + ' de ' + vehicle().name"
+      >
+        Retirer
+      </button>
+    </p>
+  } @empty {
+    <p>Aucun colis.</p>
+  }
+</section>

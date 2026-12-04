@@ -50,9 +50,13 @@ export class FleetDispatchService {
   }
 
   private normalize(parcel: Parcel): Parcel {
-    if (parcel.weightKg <= 0 || Number.isNaN(parcel.weightKg)) {
-      return { ...parcel, weightKg: 1 };
-    }
-    return parcel;
+    // le véhicule existe-t-il vraiment ?
+    const vehicleExists = MOCK_VEHICLES.some((v) => v.id === parcel.vehicleId);
+    const vehicleId = vehicleExists ? parcel.vehicleId : null;
+
+    // poids invalide : on le ramène à 1 kg
+    const weightKg = parcel.weightKg <= 0 || Number.isNaN(parcel.weightKg) ? 1 : parcel.weightKg;
+
+    return { ...parcel, vehicleId, weightKg };
   }
 }
