@@ -1,18 +1,23 @@
-<section>
-  <h3>{{ vehicle().name }}</h3>
-  <p>Charge : {{ currentLoad() }} / {{ vehicle().maxPayloadKg }} kg</p>
+<section class="card bg-base-100 shadow">
+  <div class="card-body">
+    <h3 class="card-title">{{ vehicle().name }}</h3>
+    <p class="text-sm opacity-70">Charge : {{ currentLoad() }} / {{ vehicle().maxPayloadKg }} kg</p>
+    <progress class="progress progress-primary w-full"
+              [value]="currentLoad()" [max]="vehicle().maxPayloadKg"></progress>
 
-  @for (parcel of parcels(); track parcel.id) {
-    <p>
-      {{ parcel.id }} — {{ parcel.recipient }} — {{ parcel.weightKg }} kg
-      <button
-        (click)="remove(parcel.id)"
-        [attr.aria-label]="'Retirer le colis ' + parcel.id + ' de ' + vehicle().name"
-      >
-        Retirer
-      </button>
-    </p>
-  } @empty {
-    <p>Aucun colis.</p>
-  }
+    <ul class="mt-2 grid gap-2">
+      @for (parcel of parcels(); track parcel.id) {
+        <li class="flex items-center justify-between gap-2 text-sm">
+          <span>{{ parcel.id }} — {{ parcel.recipient }} — {{ parcel.weightKg }} kg</span>
+          <button class="btn btn-error btn-outline btn-xs"
+                  (click)="remove(parcel.id)"
+                  [attr.aria-label]="'Retirer le colis ' + parcel.id + ' de ' + vehicle().name">
+            Retirer
+          </button>
+        </li>
+      } @empty {
+        <li class="text-sm opacity-60">Aucun colis.</li>
+      }
+    </ul>
+  </div>
 </section>
